@@ -409,7 +409,7 @@
     <div class="panel-title">☰ اختر صفك ومادتك</div>
     <div class="sub-label">الصف الدراسي (1,800 سؤال لكل صف):</div>
     <div class="pill-grid" id="gradePills"></div>
-    <div class="sub-label">المادة الدراسية (300 سؤال = 300 درجة لكل مادة):</div>
+    <div class="sub-label">المادة الدراسية (كل سؤال = درجة واحدة):</div>
     <div class="pill-grid" id="subjectPills"></div>
     <div class="sub-label">المستوى:</div>
     <div class="pill-grid" id="diffPills"></div>
@@ -418,7 +418,7 @@
   <section class="stats-row">
     <div class="stat-box"><div class="stat-val" id="statCount">0</div><div class="stat-lbl">أسئلة القسم</div></div>
     <div class="stat-box"><div class="stat-val" id="statSolved">0</div><div class="stat-lbl">تم حلها</div></div>
-    <div class="stat-box"><div class="stat-val" id="statCorrect">0 / 300</div><div class="stat-lbl">الدرجة (من 300)</div></div>
+    <div class="stat-box"><div class="stat-val" id="statCorrect">0 / 0</div><div class="stat-lbl" id="statMaxLbl">الدرجة</div></div>
     <div class="stat-box"><div class="stat-val" id="statAcc">0%</div><div class="stat-lbl">نسبة الدقة</div></div>
   </section>
 
@@ -481,7 +481,7 @@ const DIFFS = [
   {id:'hard', label:'صعبة'}
 ];
 const LETTERS = ['أ','ب','ج','د'];
-const STORAGE_KEY = 'almutafaweq_prep_all_v8_8000_official_evals';
+const STORAGE_KEY = 'almutafaweq_prep_all_v9_8000_dyn_score';
 
 let state = {
   grade: 'p3',
@@ -574,7 +574,7 @@ function renderStats() {
   }
   document.getElementById('statCount').textContent = filteredIndices.length;
   document.getElementById('statSolved').textContent = solved;
-  const fullSubMax = 300;
+  const fullSubMax = BASE_QUESTIONS.filter(q => q.g === state.grade && q.s === state.subject).length;
   const subCorrect = (() => {
     let c = 0;
     for (let i = 0; i < BASE_QUESTIONS.length; i++) {
@@ -584,6 +584,8 @@ function renderStats() {
     return c;
   })();
   document.getElementById('statCorrect').textContent = `${subCorrect} / ${fullSubMax}`;
+  const maxLbl = document.getElementById('statMaxLbl');
+  if (maxLbl) maxLbl.textContent = `الدرجة (من ${fullSubMax})`;
   document.getElementById('statAcc').textContent = solved ? Math.round((correct / solved) * 100) + '%' : '0%';
 }
 
